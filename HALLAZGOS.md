@@ -1,26 +1,3 @@
-# Hallazgos
-
-Aquí van **las tres líneas** del ejercicio, una por cada punto de abajo. Es lo único que hay que
-traer hecho: un cambio de motor a medias con estas tres líneas escritas vale más que lo contrario,
-porque lo que se discute en el directo es dónde te chocaste.
-
-Escribe **una sola línea por punto**, con tus palabras y con lo que mediste, no con lo que suponías.
-
-## 1. Las filas que cambian y la rama
-
-Cuántas filas cambian de valor en tu cambio de esquema, medido con una consulta, y en qué rama del
-árbol de reversibilidad cae. Si tu migración no toca datos, dilo tal cual: también es una respuesta.
-
--
-
-## 2. Lo que la batería de pruebas no podía ver
-
-Una cosa que la batería de pruebas no podía ver. Si no encontraste ninguna, escribe qué buscaste y dónde.
-
--
-
-## 3. Tu duda
-
-De qué dudaste, o qué no pudiste comprobar.
-
--
+1. Los commits y las líneas añadidas por mes bajarían si se trabaja menos (septiembre ya dio 0 commits y 0 líneas), si se agrupan cambios en commits más grandes (bajan los commits, no las líneas), si el trabajo queda en ramas sin fusionar o fuera del historial, o si se reutiliza código del catálogo en vez de escribirlo (bajan las líneas); solo las dos últimas, y solo si el producto no pierde, serían buena noticia, mientras que parar o quedar bloqueado no lo sería, y ninguna de las cifras (octubre 14 commits y 2.915 líneas, noviembre 1 y 5) distingue unas causas de otras.
+2. La supervivencia fue 79,7 % en el corte de 2026-07-31 (1.671 de 2.096 líneas, 16 commits) y 88,8 % en el de 2026-08-31 (3.676 de 4.139, 48 commits); con la fecha de commit en vez de la de autor, julio sale 53,0 % (464 de 876), y la invalidaría que el corte de julio lo domine un solo commit base de 876 líneas, que `git blame` cuente un formateo como pérdida y que las fechas de autor se hayan reescrito (siete commits de julio y agosto se volvieron a registrar el 2026-08-28).
+3. La decisión D (cuánto consumo tiene cada equipo) no tenía ninguna pieza que la respondiera, porque solo existe un tope por ejecución del revisor de CI y no uno por equipo, y de las 23 piezas que inventarié solo recomiendan 11 (14 ficheros), frente a 9 que obligan y 3 que no responden a ninguna decisión.
