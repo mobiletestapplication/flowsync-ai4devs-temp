@@ -6,7 +6,15 @@
     "deny": [
       "Read(**/backups/**)",
       "Edit(**/backups/**)",
-      "Bash(*backups*)"
+      "Bash(*backups*)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(npm publish)",
+      "Bash(npm publish *)",
+      "Bash(npm install)",
+      "Bash(npm install *)",
+      "Bash(node ace add)",
+      "Bash(node ace add *)"
     ]
   },
   "hooks": {
