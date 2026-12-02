@@ -12,7 +12,7 @@ Convenciones:
 
 | # | Pieza | Decisión | Tipo |
 |---|---|---|---|
-| 1 | `.claude/settings.json` → `permissions.deny` sobre `backups/` (Read, Edit, `Bash(*backups*)`) | B | obliga |
+| 1 | `.claude/settings.json` → `permissions.deny`: `backups/` (Read, Edit, `Bash(*backups*)`) y, desde 2026-12-02, `git push`, `npm publish`, `npm install` y `node ace add` | B | obliga |
 | 2 | Hook `datos-que-no-salen.sh` (`PreToolUse` Bash, solo `git commit`) | B | obliga |
 | 3 | Hook `sin-borrar-datos.sh` (`PreToolUse` Bash) | B | obliga |
 | 4 | Rol `flowsync_ro` (solo SELECT) y `readonly = true` en `dbhub.toml` | B / C | obliga (en la base, no en el agente) |
@@ -60,6 +60,9 @@ Contradicciones con el estado actual:
 
 Contradicciones con el estado actual:
 
+- Límites de las reglas `deny` nuevas: solo bloquean esas formas literales. No cubren `npm i`, `npm ci`, `npm --prefix … install`, `yarn`, `pnpm`, `npx shadcn@latest add` (que usan `frontend-feature` y `ui-implementer` y añade dependencias), `node ace configure`, `git -C . push`, un `git push` o `npm install` que lance `make` (`Makefile:40,42`), ni nada de publicar o desplegar por otra vía (`gh pr merge`, `gh release`, `railway up`, `docker push`). Hoy la frontera «no publicar ni desplegar» sigue sin regla.
+- Las reglas `deny` nuevas chocan con flujos que el repositorio manda: `CLAUDE.md:172` pide `gh pr create` al terminar la unidad, que exige empujar la rama; `frontend-feature/SKILL.md:108` da por hecho que `git push` se ejecuta; y la sección de comandos de `CLAUDE.md` pone `npm install` como primer paso. Mientras estén denegadas, empujar e instalar lo hace una persona.
+- `CLAUDE.md:170` (corregida en este cambio) ya dice que la rama manda sobre el «commitea directamente» de la skill `commit`, pero es una precedencia escrita, no un mecanismo: la skill sigue diciendo lo contrario y sigue sin haber un hook de rama.
 - `CLAUDE.md:169` («Nunca commitear directo en `main` ni en una `sN/*`»): ninguna pieza lo impide. No hay hook de rama, y la skill `commit` (paso 3) dice «Commitea directamente».
 - `CLAUDE.md:174` («revisa cada `git commit`»): el hook solo reacciona si el texto contiene `git commit`. Prueba: `git -C . commit -m x` → el hook sale con código 0 y no revisa nada.
 - `sin-borrar-datos.sh` dice protegerse contra el borrado de la base, pero `make clean` pasa (código 0) y ejecuta `docker compose down -v` (`Makefile:256`), que borra el volumen. El propio hook lo admite en sus líneas 9-21: «es una red, no un candado».

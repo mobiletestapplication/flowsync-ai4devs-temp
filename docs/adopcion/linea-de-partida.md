@@ -1,10 +1,10 @@
 # Línea de partida de la adopción (Parte A)
 
-Medido el 2026-12-02 sobre el historial **local** de la rama `adopcion-sg` (HEAD `9d5e57c`, 104 commits, 5 de ellos de fusión, clon no superficial). No se ha consultado GitHub, Railway ni ninguna otra fuente. Este documento no concluye si el proyecto va bien o mal: fija de dónde se parte.
+Medido el 2026-12-02 sobre el historial **local** de la rama `adopcion-sg` (HEAD `9d5e57c`, 104 commits, 5 de ellos de fusión —2 son fusiones de PR (#1 y #2) y 3 son fusiones de ramas del curso—, clon no superficial). No se ha consultado GitHub, Railway ni ninguna otra fuente. Este documento no concluye si el proyecto va bien o mal: fija de dónde se parte.
 
 Convenciones de todo el documento:
 
-- **Fecha de autor** (`%ad`): cuándo se escribió el cambio. **Fecha de commit** (`%cd`): cuándo se registró en esta historia. Se muestran en el huso de la propia fecha (`--date=short`); ningún commit cae a menos de tres días de un corte, así que el huso no cambia ningún resultado.
+- **Fecha de autor** (`%ad`): cuándo se escribió el cambio. **Fecha de commit** (`%cd`): cuándo se registró en esta historia. Se muestran en el huso de la propia fecha (`--date=short`); ninguna fecha de autor cae a menos de tres días de un corte (la más cercana, 2026-08-28, está a tres del de agosto), así que el huso no cambia ningún resultado.
 - Rutas medidas: `backend/app`, `backend/database`, `backend/start`, `frontend/src`.
 - Se excluyen los commits de fusión (`--no-merges`): `git log --numstat` no les atribuye líneas.
 - Los comandos son reproducibles tal cual desde la raíz del repo. `conjunto.txt` es un fichero temporal.
@@ -39,7 +39,7 @@ done | sort | awk -v f=conjunto.txt 'BEGIN{while((getline l<f)>0)s[l]=1} s[$1]{n
 
 ### Comprobación con la fecha de commit
 
-**Sí sale otra cosa, y solo en el corte de julio.** Siete commits de funcionalidad (entre ellos `6b255ec`, el frontend de registro/login, 1.179 líneas) se escribieron entre el 2026-07-25 y el 2026-08-13 pero llevan fecha de commit 2026-08-28: se volvieron a registrar en bloque, probablemente al reconstruir las ramas de curso (`sN/start`). Con la fecha de commit, el corte de julio solo contiene el commit base (`c1975a1`, 876 líneas) y la supervivencia baja de 79,7 % a 53,0 %. En el corte de agosto ambas fechas dan el mismo conjunto de commits y por tanto las mismas cifras.
+**Sí sale otra cosa, y solo en el corte de julio.** Siete commits (de ellos, solo dos tocan las rutas medidas: `6b255ec`, el frontend de registro/login con 1.179 líneas, y `ffcb0ec`, con 41) se escribieron entre el 2026-07-25 y el 2026-08-13 pero llevan fecha de commit 2026-08-28: se volvieron a registrar en bloque, probablemente al reconstruir las ramas de curso (`sN/start`). Con la fecha de commit, el corte de julio solo contiene el commit base (`c1975a1`, 876 líneas) y la supervivencia baja de 79,7 % a 53,0 %. En el corte de agosto ambas fechas dan el mismo conjunto de commits y por tanto las mismas cifras.
 
 ### Qué invalida estas cifras como medida
 
@@ -100,7 +100,7 @@ DORA (*DevOps Research and Assessment*) ha publicado cuatro métricas de forma e
 
 ### Qué invalidaría estas métricas el día que existan
 
-- **Muestra**: con unas pocas fusiones al mes (hoy, 2 PR fusionados en toda la historia), cualquier percentil o tasa se mueve con un solo evento; conviene informar de la muestra junto a cada cifra y no calcular tasas con menos de unas decenas de despliegues.
+- **Muestra**: con unas pocas fusiones al mes (hoy, 2 PR fusionados en toda la historia; las otras 3 fusiones son de ramas del curso), cualquier percentil o tasa se mueve con un solo evento; conviene informar de la muestra junto a cada cifra y no calcular tasas con menos de unas decenas de despliegues.
 - **Definiciones sin fijar**: qué cuenta como «despliegue» (¿solo la API, también la infraestructura de `.railway/`?) y como «fallo» cambia el resultado tanto como el dato.
 - **Historia reescrita**: al volver a registrar commits (como el 2026-08-28) se pierde el inicio fiable del plazo de entrega.
 - **Lo que mide un entorno único**: hay un solo entorno de producción en Railway; un cambio de configuración de la plataforma no deja commit y quedaría sin medir.
