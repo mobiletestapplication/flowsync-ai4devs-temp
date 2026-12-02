@@ -54,7 +54,7 @@ Contradicciones con el estado actual:
 ## B. Qué puede hacer un agente sin preguntar
 
 - **Qué decidimos:** sin preguntar se puede **leer, editar en una rama de trabajo y ejecutar los tests**. No se puede **publicar, desplegar, empujar a un remoto ni instalar dependencias nuevas**. La frontera: lo que se deshace con `git` y una base de pruebas efímera es reversible; lo que sale de la máquina o cambia lo que se instala no.
-- **Dónde se ejecuta:** `.claude/settings.json` (`permissions.deny` y los hooks `PreToolUse`). El `deny` cubre `backups/` y, desde 2026-12-02, `git push`, `npm publish`, `npm install` y `node ace add` (cada una con su variante con argumentos). **Prueba pendiente de repetir:** en la misma sesión que editó el fichero, `git push --dry-run origin HEAD` **no fue bloqueado** (se ejecutó y respondió `[new branch] HEAD -> adopcion-sg`; el `--dry-run` no subió nada). Hasta que se repita la prueba en una sesión nueva y salga bloqueada, esta frontera no está comprobada.
+- **Dónde se ejecuta:** `.claude/settings.json` (`permissions.deny` y los hooks `PreToolUse`). El `deny` cubre `backups/` y, desde 2026-12-02, `git push`, `npm publish`, `npm install` y `node ace add` (cada una con su variante con argumentos). **Prueba:** justo tras editar el fichero, `git push --dry-run origin HEAD` **no fue bloqueado** (respondió `[new branch] HEAD -> adopcion-sg`; el `--dry-run` no subió nada), porque la sesión aún no había recargado la regla. Repetida después, la misma orden exacta fue **denegada** («Permission to use Bash … has been denied»).
 - **Quién la revisa:** PENDIENTE
 - **Fecha de revisión:** 2027-01-01
 
